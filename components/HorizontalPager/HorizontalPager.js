@@ -1,5 +1,5 @@
 import React, { PureComponent } from 'react';
-import { InteractionManager, LayoutAnimation, ScrollView, Platform } from 'react-native';
+import { LayoutAnimation, ScrollView, Platform } from 'react-native';
 import autoBindReact from 'auto-bind/react';
 import _ from 'lodash';
 import PropTypes from 'prop-types';
@@ -39,7 +39,7 @@ class HorizontalPager extends PureComponent {
   }
 
   componentDidMount() {
-    InteractionManager.runAfterInteractions(() => {
+    queueMicrotask(() => {
       LayoutAnimation.easeInEaseOut();
       this.setState({ shouldRenderContent: true });
     });

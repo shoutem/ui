@@ -53,7 +53,7 @@ class ImagePreview extends PureComponent {
       );
 
       return (
-        <Modal animated transparent>
+        <Modal transparent>
           <View style={style.fullScreenContainer}>
             <ZoomableImage
               style={style.image}

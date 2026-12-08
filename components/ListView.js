@@ -4,7 +4,6 @@ import {
   Platform,
   RefreshControl,
   SectionList,
-  StatusBar,
   View,
 } from 'react-native';
 import { RefreshControl as WebRefreshControl } from 'react-native-web-refresh-control';
@@ -62,15 +61,6 @@ class ListView extends PureComponent {
     this.state = {
       status: props.loading ? Status.LOADING : Status.IDLE,
     };
-  }
-
-  componentWillUnmount() {
-    const { status } = this.state;
-
-    if (Platform.OS === 'ios' && status !== Status.IDLE) {
-      // Reset the global network indicator state
-      StatusBar.setNetworkActivityIndicatorVisible(false);
-    }
   }
 
   onRefresh() {
@@ -251,7 +241,6 @@ class ListView extends PureComponent {
     const { status } = this.state;
     let spinner;
 
-    let showNetworkActivity = true;
     switch (status) {
       case Status.LOADING:
         spinner = (
@@ -271,12 +260,7 @@ class ListView extends PureComponent {
         spinner = null;
         break;
       default:
-        showNetworkActivity = false;
         spinner = null;
-    }
-
-    if (Platform.OS === 'ios') {
-      StatusBar.setNetworkActivityIndicatorVisible(showNetworkActivity);
     }
 
     return (
