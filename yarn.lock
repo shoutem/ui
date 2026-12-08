@@ -1134,10 +1134,10 @@
     htmlparser2 "^7.1.2"
     ramda "^0.27.2"
 
-"@openspacelabs/react-native-zoomable-view@2.0.4":
-  version "2.0.4"
-  resolved "https://registry.npmjs.org/@openspacelabs/react-native-zoomable-view/-/react-native-zoomable-view-2.0.4.tgz"
-  integrity sha512-/mtLvqpP99NdYsskD+e+mNivBY+y/JzufxS2GWHeJE6H4NF63jDAfuBFV2gVmr1YIF3clZGlXqdvuqLIOk/H4g==
+"@openspacelabs/react-native-zoomable-view@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@openspacelabs/react-native-zoomable-view/-/react-native-zoomable-view-2.3.0.tgz#7570f3b93329409f7da7c7d588c1b3ea40e73e27"
+  integrity sha512-6hwZVugDwofvwdenNR/9EwSTFGP48Lu7y0WHsnYOODIVlCVyUt/TDWVhiJqR0hXRcU+Vs5G0FaPkOJDWMZKS1Q==
   dependencies:
     prop-types "^15.7.2"
 

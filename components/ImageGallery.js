@@ -12,6 +12,11 @@ import { View } from './View';
 const IMAGE_PREVIEW_MODE = 'imagePreview';
 const IMAGE_GALLERY_MODE = 'gallery';
 
+/** Keeps the pager able to take a swipe over on Android, as before zoomable-view 2.3.0. */
+function neverBlockNativeResponder() {
+  return false;
+}
+
 function ImageGallery({
   data,
   onIndexSelected,
@@ -64,6 +69,7 @@ function ImageGallery({
           zoomStep={0.5}
           initialZoom={1}
           bindToBorders
+          onShouldBlockNativeResponder={neverBlockNativeResponder}
         >
           <Pressable style={[imageStyle, style.image]} onPress={handleImageTap}>
             <Image style={[imageStyle, style.image]} {...resolvedImageProps} />
