@@ -29,7 +29,7 @@
     "lodash": "4.17.21",
     "lottie-react-native": "7.3.8",
     "prop-types": "15.8.1",
-    "qs": "6.9.3",
+    "qs": "6.16.1",
     "react-native-device-info": "10.13.2",
     "react-native-haptic-feedback": "2.3.3",
     "react-native-lightbox-v2": "0.9.0",
