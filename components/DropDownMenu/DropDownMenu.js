@@ -22,6 +22,10 @@ class DropDownMenu extends PureComponent {
     };
   }
 
+  static getDerivedStateFromProps({ disabled }, { collapsed }) {
+    return disabled && collapsed ? { collapsed: false } : null;
+  }
+
   getSelectedOption() {
     const { options, selectedOption } = this.props;
     if (_.indexOf(options, selectedOption) === -1) {
@@ -47,12 +51,17 @@ class DropDownMenu extends PureComponent {
   }
 
   renderSelectedOption() {
-    const { iconName, showSelectedOption, style, titleProperty } = this.props;
+    const { disabled, iconName, showSelectedOption, style, titleProperty } =
+      this.props;
 
     const selectedOption = this.getSelectedOption();
     return selectedOption ? (
       <View style={style.horizontalContainer}>
-        <Button onPress={this.collapse} style={style.selectedOption}>
+        <Button
+          disabled={disabled}
+          onPress={this.collapse}
+          style={style.selectedOption}
+        >
           {showSelectedOption && <Text>{selectedOption[titleProperty]}</Text>}
           <Icon name={iconName} style={style.icon} />
         </Button>
@@ -73,7 +82,7 @@ class DropDownMenu extends PureComponent {
       <View renderToHardwareTextureAndroid>
         {button}
         <DropDownModal
-          {..._.omit(this.props, 'style')}
+          {..._.omit(this.props, 'style', 'disabled')}
           visible={collapsed}
           onClose={this.close}
         />
@@ -86,6 +95,8 @@ class DropDownMenu extends PureComponent {
  * @see DropDownModal.propTypes
  */
 DropDownMenu.propTypes = {
+  /** Disable the trigger and close the menu if it is already open. */
+  disabled: PropTypes.bool,
   /**
    * Icon displayed on dropdown menu button
    */
@@ -98,6 +109,7 @@ DropDownMenu.propTypes = {
 };
 
 DropDownMenu.defaultProps = {
+  disabled: false,
   iconName: 'drop-down',
   showSelectedOption: true,
 };
