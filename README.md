@@ -24,6 +24,24 @@ Not doing this will result in dismissable red screen errors about unknown font n
 
 All the documentation is available on the [Developer portal](http://shoutem.github.io/docs/ui-toolkit/introduction).
 
+### Disabling a drop-down menu
+
+Set `disabled` to keep the current selection visible and prevent the menu from
+opening. Disabling an open menu also closes it.
+
+```jsx
+import { DropDownMenu } from '@shoutem/ui';
+
+const options = [{ title: 'Small' }, { title: 'Large' }];
+
+<DropDownMenu
+  options={options}
+  selectedOption={options[0]}
+  titleProperty="title"
+  disabled
+/>;
+```
+
 ## Community
 
 Join [our community](https://www.facebook.com/groups/shoutem.community/) on Facebook. Also, feel free to ask a question on Stack Overflow using ["shoutem" tag](http://stackoverflow.com/tags/shoutem).
