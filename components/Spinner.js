@@ -5,7 +5,7 @@ import { connectStyle } from '@shoutem/theme';
 
 class Spinner extends PureComponent {
   render() {
-    const { style } = this.props;
+    const { style, ...otherProps } = this.props;
     const { color, size, ...otherStyle } = style;
 
     return (
@@ -13,6 +13,7 @@ class Spinner extends PureComponent {
         animating
         color={color}
         size={size}
+        {...otherProps}
         style={otherStyle}
       />
     );
